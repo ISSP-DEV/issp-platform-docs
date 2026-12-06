@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary · ISSP SOC/MDR</title><link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="uk" href="../glossary.html">
+<script src="../language.js" defer></script></head>
+<body><header><a href="index.html">ISSP SOC/MDR</a>
+<div class="language-options" role="group" aria-label="Documentation language"><a class="language-switch" href="../glossary.html" hreflang="uk" lang="uk">Українська</a><a class="language-switch" href="glossary.html" hreflang="en" lang="en" aria-current="page">English</a></div>
+</header><div class="layout">
+<nav aria-label="Documentation sections"><a href="index.html">ISSP SOC/MDR documentation</a><section><h2>Getting started</h2><a href="customer-portal.html">ISSP Customer Portal</a><a href="getting-started.html">Onboarding and acceptance</a><a href="architecture.html">Architecture and cloud infrastructure</a><a href="service-scope.html">Service scope</a></section><section><h2>Event sources</h2><a href="agents.html">ISSP endpoint agents</a><a href="integrations.html">Connectors and integrations</a><a href="event-verification.html">Verifying event delivery</a><a href="data-retention.html">Data retention</a></section><section><h2>Day-to-day SOC operations</h2><a href="incident-lifecycle.html">From event to incident closure</a><a href="detection-response.html">Detection and response</a><a href="email-security.html">Suspicious email analysis</a><a href="vulnerability-management.html">Vulnerability management</a></section><section><h2>Service operations</h2><a href="support.html">Onboarding, support and SLAs</a><a href="sla-measurement.html">Measuring SLAs using timestamps</a><a href="reporting.html">Reporting</a><a href="glossary.html" aria-current="page">Glossary</a></section></nav><main><h1 id="page-title">Glossary</h1>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning in this documentation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Agent</td>
+<td>Component on a workstation or server that collects telemetry and
+supports response actions according to the capabilities of the
+environment</td>
+</tr>
+<tr class="even">
+<td>Connector</td>
+<td>Component or integration interface that receives data from an
+external source</td>
+</tr>
+<tr class="odd">
+<td>Collector</td>
+<td>Collection module installed in the customer network for Syslog, raw
+TCP/UDP inputs and files on network shares</td>
+</tr>
+<tr class="even">
+<td>Normalization</td>
+<td>Conversion of records from different sources into a common structure
+for analysis</td>
+</tr>
+<tr class="odd">
+<td>Correlation</td>
+<td>Matching of several events, or of one event with historical
+context</td>
+</tr>
+<tr class="even">
+<td>Alert</td>
+<td>Result of a detection rule firing</td>
+</tr>
+<tr class="odd">
+<td>Incident</td>
+<td>Record of a confirmed or escalated threat that joins related alerts
+and requires coordinated response</td>
+</tr>
+<tr class="even">
+<td>Control</td>
+<td>Unit of the Control Library that describes a threat or violation and
+is implemented by one or more detection rules</td>
+</tr>
+<tr class="odd">
+<td>Playbook</td>
+<td>Description of a sequence of actions performed after a defined
+condition or firing</td>
+</tr>
+<tr class="even">
+<td>Indicator of compromise (IoC)</td>
+<td>Sign of a possible threat, for example a related domain, IP address
+or file hash</td>
+</tr>
+<tr class="odd">
+<td>UEBA</td>
+<td>User and entity behavior analytics for the detection of
+anomalies</td>
+</tr>
+<tr class="even">
+<td>YARA</td>
+<td>Rule language for identifying malware by patterns in files and
+memory</td>
+</tr>
+<tr class="odd">
+<td>SLA</td>
+<td>Agreed parameters of availability or service times</td>
+</tr>
+<tr class="even">
+<td>Connection Protocol</td>
+<td>Document signed by the customer and ISSP that confirms full
+onboarding and starts the service term</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="portal-terms">Additional portal terminology</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Customer organization</td>
+<td>The workspace that determines which records and queues your team can
+access</td>
+</tr>
+<tr class="even">
+<td>Support case</td>
+<td>A service request handled in a dedicated queue</td>
+</tr>
+<tr class="odd">
+<td>Task</td>
+<td>An action assigned to a SOC or customer team within an alert,
+incident or case</td>
+</tr>
+<tr class="even">
+<td>Discussion</td>
+<td>Portal correspondence attached to a record or task</td>
+</tr>
+<tr class="odd">
+<td>Artifact</td>
+<td>Evidence or an indicator collected during analysis, such as a domain
+or file hash</td>
+</tr>
+<tr class="even">
+<td>Stage</td>
+<td>The current step in handling an alert, incident or support case</td>
+</tr>
+<tr class="odd">
+<td>Visibility</td>
+<td>Whether a record is available to a customer or only to the SOC</td>
+</tr>
+<tr class="even">
+<td>Log source</td>
+<td>A connection record with its type, status, covered assets and last
+event arrival</td>
+</tr>
+<tr class="odd">
+<td>Dashboard</td>
+<td>Current status and trends over a selected period</td>
+</tr>
+<tr class="even">
+<td>ASM</td>
+<td>The portal area for tracking vulnerabilities on your hosts, with a
+dashboard, findings and scan reports</td>
+</tr>
+<tr class="odd">
+<td>SOC</td>
+<td>Security operations center. The ISSP team that monitors events,
+investigates alerts and coordinates response</td>
+</tr>
+<tr class="even">
+<td>MDR</td>
+<td>Managed detection and response. Our team delivers this service using
+telemetry from your systems</td>
+</tr>
+</tbody>
+</table></div>
+</main></div></body></html>

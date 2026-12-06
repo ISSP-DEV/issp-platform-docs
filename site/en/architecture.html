@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture and cloud infrastructure · ISSP SOC/MDR</title><link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="uk" href="../architecture.html">
+<script src="../language.js" defer></script></head>
+<body><header><a href="index.html">ISSP SOC/MDR</a>
+<div class="language-options" role="group" aria-label="Documentation language"><a class="language-switch" href="../architecture.html" hreflang="uk" lang="uk">Українська</a><a class="language-switch" href="architecture.html" hreflang="en" lang="en" aria-current="page">English</a></div>
+</header><div class="layout">
+<nav aria-label="Documentation sections"><a href="index.html">ISSP SOC/MDR documentation</a><section><h2>Getting started</h2><a href="customer-portal.html">ISSP Customer Portal</a><a href="getting-started.html">Onboarding and acceptance</a><a href="architecture.html" aria-current="page">Architecture and cloud infrastructure</a><a href="service-scope.html">Service scope</a></section><section><h2>Event sources</h2><a href="agents.html">ISSP endpoint agents</a><a href="integrations.html">Connectors and integrations</a><a href="event-verification.html">Verifying event delivery</a><a href="data-retention.html">Data retention</a></section><section><h2>Day-to-day SOC operations</h2><a href="incident-lifecycle.html">From event to incident closure</a><a href="detection-response.html">Detection and response</a><a href="email-security.html">Suspicious email analysis</a><a href="vulnerability-management.html">Vulnerability management</a></section><section><h2>Service operations</h2><a href="support.html">Onboarding, support and SLAs</a><a href="sla-measurement.html">Measuring SLAs using timestamps</a><a href="reporting.html">Reporting</a><a href="glossary.html">Glossary</a></section></nav><main><h1 id="page-title">Architecture and cloud infrastructure</h1><aside class="page-toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc-level-2"><a href="#saas">3.1 Cloud architecture</a></li><li class="toc-level-2"><a href="#secure-channels">3.2 Secure transfer and availability</a></li><li class="toc-level-2"><a href="#cloud-operations">3.3 Cloud operations</a></li><li class="toc-level-2"><a href="#cloud-assurance">3.4 Hosting and security of the cloud</a></li></ul></aside>
+<h2 id="saas">3.1 Cloud architecture</h2>
+<p><span id="platform-components"></span></p>
+<p>ISSP SOC/MDR runs as a cloud service (Software-as-a-Service). The SOC
+platform, the event storage, and the analytics and management modules
+are hosted in the ISSP cloud infrastructure. Only agents and, where the
+customer architecture requires it, connectors (collection modules) are
+installed in the customer environment.</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Components</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Collection</td>
+<td>ISSP Agent on workstations and servers; on-premises collector for
+Syslog, files and network shares; vulnerability scanner module</td>
+<td>Customer network</td>
+</tr>
+<tr class="even">
+<td>Ingestion</td>
+<td>Ingestion gateway (HTTPS/TLS), API connectors to cloud services
+(Microsoft 365, Entra ID, Azure, GCP, AWS), webhook and raw TCP/UDP
+inputs</td>
+<td>ISSP cloud</td>
+</tr>
+<tr class="odd">
+<td>Processing</td>
+<td>Parsing and normalization to a common event schema, enrichment,
+real-time correlation and detection, UEBA</td>
+<td>ISSP cloud</td>
+</tr>
+<tr class="even">
+<td>Storage</td>
+<td>Online (hot) tier with 14 days of searchable events; archive tier
+with 365 days of events; storage of alerts, incidents, artifacts and
+reports</td>
+<td>ISSP cloud</td>
+</tr>
+<tr class="odd">
+<td>Response and case management</td>
+<td>Playbook engine, alert and incident management, tasks, support
+cases, discussions, knowledge base</td>
+<td>ISSP cloud</td>
+</tr>
+<tr class="even">
+<td>Presentation</td>
+<td>Web portal, mobile app, notifications (in-app, email, push),
+reports</td>
+<td>ISSP cloud</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each customer (tenant) has its own logically separated data store for
+alerts, incidents, cases, log sources and vulnerabilities. Access of
+customer users is limited to the data of their own organization.</p>
+<h2 id="secure-channels">3.2 Secure transfer and availability</h2>
+<p>Data is transferred only over protected channels:</p>
+<ul>
+<li><p>agents and collection modules use TLS 1.2 or later; TLS 1.0 and
+1.1 are rejected by the platform;</p></li>
+<li><p>agents verify the platform server against the ISSP certificate
+authority embedded in the agent, independently of the operating system
+certificate store;</p></li>
+<li><p>API connectors to cloud services use the HTTPS (TLS 1.2+)
+endpoints of the respective providers with OAuth 2.0 or API-key
+authentication;</p></li>
+<li><p>where the customer requires it, traffic from the customer network
+is carried over a site-to-site VPN (IPsec) between the customer
+perimeter and the ISSP cloud, in addition to TLS.</p></li>
+</ul>
+<p>The availability of the SaaS platform is at least 98%, and the
+maximum downtime per incident is four business hours. Availability is
+measured by the platform monitoring and reported monthly (<a
+href="sla-measurement.html#page-title">section 15</a>).</p>
+<h2 id="cloud-operations">3.3 Cloud operations</h2>
+<p>The ISSP technical service operates and supports the cloud
+infrastructure throughout the agreed service term: monitoring of
+platform components, capacity management, updates of platform software
+and backups. The infrastructure is sized for the volumes in the service
+scope (<a href="service-scope.html#page-title">section 4</a>), including
+analysis of up to 30 million events per day from connectors.</p>
+<p>Platform updates are installed without reinstalling agents or
+connectors. Updates that may affect availability are carried out in
+maintenance windows agreed in advance and announced through the
+portal.</p>
+<h2 id="cloud-assurance">3.4 Hosting and security of the cloud</h2>
+<p>The cloud software is hosted in Ukraine and/or in countries that are
+not on the sanctions lists of Ukraine, the EU or the USA.</p>
+<p>ISSP protects customer information in the cloud infrastructure with
+the following practices:</p>
+<ul>
+<li><p>secure administration: administrative access only for authorized
+ISSP staff, over encrypted channels, with multi-factor authentication
+and logging of administrative actions;</p></li>
+<li><p>role-based access control and per-tenant data separation in the
+platform;</p></li>
+<li><p>timely remediation of vulnerabilities: continuous vulnerability
+scanning of the cloud infrastructure and patching by severity;</p></li>
+<li><p>penetration testing of the platform at least once a year;
+critical and high-severity findings are remediated, and no unremediated
+critical or high vulnerabilities are left in operation;</p></li>
+<li><p>encryption of data in transit (TLS 1.2+) and of local agent
+configuration (AES-256-GCM); immutable archive storage for event
+data;</p></li>
+<li><p>operation of the service under the ISSP information security
+management system certified to ISO/IEC 27001:2022.</p></li>
+</ul>
+</main></div></body></html>

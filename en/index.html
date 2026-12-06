@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISSP SOC/MDR documentation · ISSP SOC/MDR</title><link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="uk" href="../index.html">
+<script src="../language.js" defer></script></head>
+<body><header><a href="index.html">ISSP SOC/MDR</a>
+<div class="language-options" role="group" aria-label="Documentation language"><a class="language-switch" href="../index.html" hreflang="uk" lang="uk">Українська</a><a class="language-switch" href="index.html" hreflang="en" lang="en" aria-current="page">English</a></div>
+</header><div class="layout">
+<nav aria-label="Documentation sections"><a href="index.html" aria-current="page">ISSP SOC/MDR documentation</a><section><h2>Getting started</h2><a href="customer-portal.html">ISSP Customer Portal</a><a href="getting-started.html">Onboarding and acceptance</a><a href="architecture.html">Architecture and cloud infrastructure</a><a href="service-scope.html">Service scope</a></section><section><h2>Event sources</h2><a href="agents.html">ISSP endpoint agents</a><a href="integrations.html">Connectors and integrations</a><a href="event-verification.html">Verifying event delivery</a><a href="data-retention.html">Data retention</a></section><section><h2>Day-to-day SOC operations</h2><a href="incident-lifecycle.html">From event to incident closure</a><a href="detection-response.html">Detection and response</a><a href="email-security.html">Suspicious email analysis</a><a href="vulnerability-management.html">Vulnerability management</a></section><section><h2>Service operations</h2><a href="support.html">Onboarding, support and SLAs</a><a href="sla-measurement.html">Measuring SLAs using timestamps</a><a href="reporting.html">Reporting</a><a href="glossary.html">Glossary</a></section></nav><main><h1 id="page-title">ISSP SOC/MDR documentation</h1>
+<p>The ISSP SOC/MDR Ecosystem is a cloud SOC platform delivered as a
+service (SaaS) together with analytical support from the vendor, ISSP
+Services LLC. It collects security events from workstations, servers,
+network devices and cloud services, detects threats, hands incidents to
+analysts and lets the customer follow every step of their handling. This
+documentation describes how sources are connected, how incidents are
+handled and how the customer controls the quality of the service.</p>
+<p>The documentation describes product capabilities and the agreed
+service configuration. Acceptance of specific OS builds, integrations,
+security actions, and contractual service metrics is verified separately
+during deployment and service operation.</p>
+<h2 id="service-components">1.1 Service components</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Purpose</th>
+<th>Where it runs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SOC platform (MDR core)</td>
+<td>Alert, incident, task and support-case management; playbook engine;
+use case library; dashboards; reports</td>
+<td>ISSP cloud</td>
+</tr>
+<tr class="even">
+<td>Event storage and analytics (Datalake-SIEM)</td>
+<td>Ingestion, normalization, real-time correlation, online storage (14
+days) and archive (365 days)</td>
+<td>ISSP cloud</td>
+</tr>
+<tr class="odd">
+<td>Vulnerability management module</td>
+<td>Agent-based, internal-network, external-perimeter and web
+application vulnerability detection</td>
+<td>ISSP cloud, plus a scanner module in the customer network</td>
+</tr>
+<tr class="even">
+<td>Email threat analysis module</td>
+<td>Retrieval and analysis of suspicious Microsoft 365 email: headers,
+attachments (sandbox), links, organization-wide IoC search</td>
+<td>ISSP cloud</td>
+</tr>
+<tr class="odd">
+<td>Web portal and mobile app</td>
+<td>Customer and analyst interfaces: alerts, incidents, discussions with
+analysts, reports, knowledge base</td>
+<td>ISSP cloud; web browser and mobile devices</td>
+</tr>
+<tr class="even">
+<td>ISSP Agent</td>
+<td>Endpoint telemetry, response actions, vulnerability inventory,
+configuration control</td>
+<td>Customer workstations and servers</td>
+</tr>
+<tr class="odd">
+<td>Connectors and collection modules</td>
+<td>Collection of logs from network devices, systems and cloud
+services</td>
+<td>ISSP cloud (API connectors) and, where needed, a collector in the
+customer network</td>
+</tr>
+<tr class="even">
+<td>Analytical and technical support</td>
+<td>Monitoring, triage, incident analysis, recommendations, platform and
+integration support</td>
+<td>ISSP SOC, Ukraine</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="documentation-organization">1.2 How this documentation is
+organized</h2>
+<p>The documentation follows the service lifecycle and technical domains
+listed below.</p>
+<h2 id="getting-started">Getting started</h2>
+<ul>
+<li><a href="customer-portal.html">ISSP Customer Portal</a></li>
+<li><a href="getting-started.html">Onboarding and acceptance</a></li>
+<li><a href="architecture.html">Architecture and cloud
+infrastructure</a></li>
+<li><a href="service-scope.html">Service scope</a></li>
+</ul>
+<h2 id="event-sources">Event sources</h2>
+<ul>
+<li><a href="agents.html">ISSP endpoint agents</a></li>
+<li><a href="integrations.html">Connectors and integrations</a></li>
+<li><a href="event-verification.html">Verifying event delivery</a></li>
+<li><a href="data-retention.html">Data retention</a></li>
+</ul>
+<h2 id="soc-operations">Day-to-day SOC operations</h2>
+<ul>
+<li><a href="incident-lifecycle.html">From event to incident
+closure</a></li>
+<li><a href="detection-response.html">Detection and response</a></li>
+<li><a href="email-security.html">Suspicious email analysis</a></li>
+<li><a href="vulnerability-management.html">Vulnerability
+management</a></li>
+</ul>
+<h2 id="service-operations">Service operations</h2>
+<ul>
+<li><a href="support.html">Onboarding, support and SLAs</a></li>
+<li><a href="sla-measurement.html">Measuring SLAs using
+timestamps</a></li>
+<li><a href="reporting.html">Reporting</a></li>
+<li><a href="glossary.html">Glossary</a></li>
+</ul>
+</main></div></body></html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding, support and SLAs · ISSP SOC/MDR</title><link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="uk" href="../support.html">
+<script src="../language.js" defer></script></head>
+<body><header><a href="index.html">ISSP SOC/MDR</a>
+<div class="language-options" role="group" aria-label="Documentation language"><a class="language-switch" href="../support.html" hreflang="uk" lang="uk">Українська</a><a class="language-switch" href="support.html" hreflang="en" lang="en" aria-current="page">English</a></div>
+</header><div class="layout">
+<nav aria-label="Documentation sections"><a href="index.html">ISSP SOC/MDR documentation</a><section><h2>Getting started</h2><a href="customer-portal.html">ISSP Customer Portal</a><a href="getting-started.html">Onboarding and acceptance</a><a href="architecture.html">Architecture and cloud infrastructure</a><a href="service-scope.html">Service scope</a></section><section><h2>Event sources</h2><a href="agents.html">ISSP endpoint agents</a><a href="integrations.html">Connectors and integrations</a><a href="event-verification.html">Verifying event delivery</a><a href="data-retention.html">Data retention</a></section><section><h2>Day-to-day SOC operations</h2><a href="incident-lifecycle.html">From event to incident closure</a><a href="detection-response.html">Detection and response</a><a href="email-security.html">Suspicious email analysis</a><a href="vulnerability-management.html">Vulnerability management</a></section><section><h2>Service operations</h2><a href="support.html" aria-current="page">Onboarding, support and SLAs</a><a href="sla-measurement.html">Measuring SLAs using timestamps</a><a href="reporting.html">Reporting</a><a href="glossary.html">Glossary</a></section></nav><main><h1 id="page-title">Onboarding, support and SLAs</h1><aside class="page-toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc-level-2"><a href="#technical-support">14.1 Technical support</a></li><li class="toc-level-2"><a href="#technical-records">14.2 Registration and tracking of technical
+requests</a></li><li class="toc-level-2"><a href="#analytical-support">14.3 Analytical support</a></li><li class="toc-level-2"><a href="#analytical-records">14.4 Tracking of incidents and control
+requests</a></li><li class="toc-level-2"><a href="#onboarding">14.5 Onboarding and quality control</a></li><li class="toc-level-2"><a href="#quality-and-data-transfer">14.6 Availability and data
+transfer</a></li><li class="toc-level-2"><a href="#support-eligibility">14.7 Support language, personnel and vendor
+status</a></li><li class="toc-level-3"><a href="#service-requests">Support cases, tasks and notifications</a></li></ul></aside>
+<h2 id="technical-support">14.1 Technical support</h2>
+<p>Throughout the agreed service term the vendor supports the SaaS
+platform and the cloud infrastructure, helps with connection and updates
+of integrations and supports the agents on the customer Windows
+workstations. Technical support includes:</p>
+<ul>
+<li><p>consultations and work to connect, support and update all
+integration components to cloud services, network devices,
+infrastructure systems and security systems of the customer;</p></li>
+<li><p>consultations on activation and installation of monitoring agents
+on the agreed Windows workstations, support of the agents and their
+updates;</p></li>
+<li><p>technical maintenance of the SaaS platform, updates of platform
+components and support of the technical processes of the software and
+the cloud infrastructure.</p></li>
+</ul>
+<p>The technical service works 8×5 Kyiv time, with availability of at
+least 96% during working hours. A critical incident is handled until it
+is resolved, including outside working hours.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>Request priority</th>
+<th>Time from receipt to full completion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>High</td>
+<td>4 hours</td>
+</tr>
+<tr class="even">
+<td>Medium</td>
+<td>8 hours</td>
+</tr>
+<tr class="odd">
+<td>Low</td>
+<td>16 hours</td>
+</tr>
+</tbody>
+</table></div>
+<p>The SLA applies to technical support requests, configuration change
+requests and update work.</p>
+<h2 id="technical-records">14.2 Registration and tracking of technical
+requests</h2>
+<p>Every technical support request, including configuration change and
+update requests, is registered as a support case in the portal (requests
+received by email or phone are registered by the support engineer). The
+customer tracks the status of the request in the portal. Completion
+times and the key indicators of support are included in the detailed
+monthly report.</p>
+<h2 id="analytical-support">14.3 Analytical support</h2>
+<p>The analytical team supports event collection and correlation and
+real-time incident detection. Analysts handle firings related to MITRE
+ATT&amp;CK techniques and behavioral anomalies, perform primary and
+advanced analysis, provide recommendations and advise the customer on
+response.</p>
+<p>ISSP configures the platform: integration and adaptation of
+analytical content, creation of controls at the customer request,
+configuration of reports and automated response scenarios. The number of
+analytical support requests and the minimum number of new controls
+created at the customer request are specified in the service
+agreement.</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Severity</th>
+<th>Until analyst starts handling</th>
+<th>From start of handling to completion of analysis and escalation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Critical</td>
+<td>30 minutes</td>
+<td>1 hour</td>
+</tr>
+<tr class="even">
+<td>High</td>
+<td>1 hour</td>
+<td>4 hours</td>
+</tr>
+<tr class="odd">
+<td>Medium</td>
+<td>4 hours</td>
+<td>8 hours</td>
+</tr>
+<tr class="even">
+<td>Low</td>
+<td>8 hours</td>
+<td>24 hours</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="analytical-records">14.4 Tracking of incidents and control
+requests</h2>
+<p>For alerts and incidents the platform tracks the statuses new, in
+progress and closed and the priority (critical, high, medium, low). It
+records the time an item stays open, the time spent by the analyst and
+the completion time of requests to create or change controls. At least
+once a month ISSP provides a detailed report on analytical support.</p>
+<h2 id="onboarding">14.5 Onboarding and quality control</h2>
+<p>Onboarding is completed after the full-cycle verification (<a
+href="getting-started.html#page-title">section 2</a>). Throughout the
+service term the portal provides data on the firing, start of handling
+and handling of every alert and incident, and on every technical and
+analytical support request.</p>
+<h2 id="quality-and-data-transfer">14.6 Availability and data
+transfer</h2>
+<p>The platform records availability and SLA timestamps. These data are
+included in the monthly reports. Liability for SLA compliance and the
+refund procedure are defined by the contract. The description of the
+procedure, technical conditions and time limits for transferring data on
+change of provider or termination of the service is provided at contract
+signature.</p>
+<h2 id="support-eligibility">14.7 Support language, personnel and vendor
+status</h2>
+<p><span id="vendor-evidence"></span></p>
+<ul>
+<li><p>Technical and analytical support are provided in
+Ukrainian.</p></li>
+<li><p>The support personnel are located in Ukraine and/or in countries
+that are not on the sanctions lists of Ukraine, the EU or the
+USA.</p></li>
+<li><p>ISSP identifies its membership as Security Vendor Member of the
+CIS SecureSuite® programme of the Center for Internet Security (listed
+at https://www.cisecurity.org/partner/issp). The platform uses CIS
+Benchmarks and, where installed and licensed, CIS-CAT Pro Assessor for
+security configuration control (<a
+href="agents.html#configuration-control">section 6.12</a>). The exact
+membership category and its equivalence to a contractual requirement
+require documentary confirmation.</p></li>
+<li><p>The information security management system of ISSP is certified
+to ISO/IEC 27001:2022.</p></li>
+</ul>
+<h3 id="service-requests">Support cases, tasks and notifications</h3>
+<p>Customers open service support cases in the portal, including
+requests for information. The platform routes an initial triage task to
+the SOC. A case has a description, type, severity, stage and outcome.
+The SOC maintains the record and closes it once its tasks are complete
+and the closure reason and findings are recorded.</p>
+<p>Support has separate queues for cases, tasks and discussions.
+Customers can follow their cases and update responses and progress on
+tasks assigned to their team. The SOC creates tasks and determines which
+records remain internal.</p>
+<p>In the portal you can see outstanding tasks and receive notifications
+about new tasks and discussion messages. If you enable email
+notifications, you can also receive updates about tasks, discussions and
+newly published reports by email. The portal’s articles section provides
+guidance on using the service.</p>
+</main></div></body></html>

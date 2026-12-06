@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Клієнтський портал ISSP · ISSP SOC/MDR</title><link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="en" href="en/customer-portal.html">
+<script src="language.js" defer></script></head>
+<body><header><a href="index.html">ISSP SOC/MDR</a>
+<div class="language-options" role="group" aria-label="Мова документації"><a class="language-switch" href="customer-portal.html" hreflang="uk" lang="uk" aria-current="page">Українська</a><a class="language-switch" href="en/customer-portal.html" hreflang="en" lang="en">English</a></div>
+</header><div class="layout">
+<nav aria-label="Розділи документації"><a href="index.html">Документація ISSP SOC/MDR</a><section><h2>Початок роботи</h2><a href="customer-portal.html" aria-current="page">Клієнтський портал ISSP</a><a href="getting-started.html">Підключення і приймання</a><a href="architecture.html">Архітектура та хмара</a><a href="service-scope.html">Склад і обсяг послуги</a></section><section><h2>Джерела подій</h2><a href="agents.html">Агенти моніторингу та реагування ISSP</a><a href="integrations.html">Конектори та інтеграції</a><a href="event-verification.html">Перевірка надходження подій</a><a href="data-retention.html">Дані та строки зберігання</a></section><section><h2>Щоденна робота SOC</h2><a href="incident-lifecycle.html">Від події до закриття інциденту</a><a href="detection-response.html">Виявлення та реагування</a><a href="email-security.html">Аналіз підозрілої електронної пошти</a><a href="vulnerability-management.html">Керування вразливостями</a></section><section><h2>Експлуатація сервісу</h2><a href="support.html">Підключення, підтримка та SLA</a><a href="sla-measurement.html">Перевірка SLA за часовими позначками</a><a href="reporting.html">Робота зі звітами</a><a href="glossary.html">Словник термінів</a></section></nav><main><h1 id="page-title">Клієнтський портал ISSP</h1><aside class="page-toc" aria-label="На цій сторінці"><h2>На цій сторінці</h2><ul><li class="toc-level-2"><a href="#service-areas">5.1 Вебпортал</a></li><li class="toc-level-2"><a href="#mobile-app">5.2 Мобільний застосунок</a></li><li class="toc-level-2"><a href="#organization-access">5.3 Користувачі, ролі й автентифікація</a></li><li class="toc-level-2"><a href="#notifications">5.4 Сповіщення</a></li><li class="toc-level-2"><a href="#portal-service-areas">Можливості порталу</a></li><li class="toc-level-2"><a href="#portal-workflows">Робота з алертами, інцидентами та
+заявками</a></li></ul></aside>
+<h2 id="service-areas">5.1 Вебпортал</h2>
+<p>Вебпортал — основний робочий інтерфейс замовника та аналітиків ISSP.
+Він забезпечує:</p>
+<ul>
+<li>дашборди з лічильниками нових алертів, інцидентів, завдань і заявок
+підтримки;</li>
+<li>черги алертів та інцидентів із критичністю, стадією, часовими
+позначками й командами виконавців;</li>
+<li>сторінку інциденту з вкладками Details (деталі), Tasks (завдання),
+Playbook Flow (виконання сценарію), Artifacts (артефакти), Analysis
+Results (результати аналізу), Alerts (алерти), Attachments (вкладення),
+Timeline (хронологія) та Discussion (обговорення);</li>
+<li>обговорення замовника й аналітиків у кожному алерті, інциденті та
+заявці підтримки;</li>
+<li>заявки підтримки (технічні запити, запити змін і інформаційні
+запити) та їхні статуси;</li>
+<li>інвентар агентів і каталог джерел журналів зі станом
+працездатності;</li>
+<li>дашборд вразливостей, переліки та звіти;</li>
+<li>сховище звітів і базу знань (Wiki) з рекомендаціями щодо
+реагування.</li>
+</ul>
+<h2 id="mobile-app">5.2 Мобільний застосунок</h2>
+<p>Мобільний застосунок надає користувачам такий самий доступ до
+алертів, інцидентів, обговорень і заявок підтримки, як портал,
+адаптований до мобільного екрана. Після початкової автентифікації
+підтримується біометричний вхід на пристрої. Користувачі отримують
+push-сповіщення про нові алерти, інциденти, завдання й повідомлення
+аналітиків та можуть відповідати аналітикам із застосунку.</p>
+<h2 id="organization-access">5.3 Користувачі, ролі й автентифікація</h2>
+<ul>
+<li>Доступ надається кожному іменному користувачу окремо; кількість
+визначається специфікацією послуги.</li>
+<li>Двофакторна автентифікація з одноразовим паролем на основі часу
+(TOTP, сумісним із Google Authenticator і Microsoft Authenticator) є
+обов’язковою для користувачів порталу.</li>
+<li>Доступ контролюється групами, ролями й дозволами. Користувачі
+замовника бачать лише дані своєї організації; внутрішні записи (робочі
+нотатки SOC) їм не показуються.</li>
+<li>Скидання пароля, запрошення й видалення користувача виконуються
+через портал; усі дії фіксуються із зазначенням користувача й часу.</li>
+</ul>
+<h2 id="notifications">5.4 Сповіщення</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Канал</th>
+<th>Що отримує користувач</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Вебпортал</td>
+<td>Сповіщення в реальному часі й лічильники нових алертів, інцидентів,
+завдань, заявок та повідомлень у дискусіях</td>
+</tr>
+<tr class="even">
+<td>Електронна пошта</td>
+<td>Сповіщення про нові інциденти та ескалації, призначені завдання,
+обговорення, що потребують уваги, та нові звіти</td>
+</tr>
+<tr class="odd">
+<td>Мобільний застосунок</td>
+<td>Push-сповіщення про нові алерти, інциденти, завдання й повідомлення
+аналітиків</td>
+</tr>
+</tbody>
+</table></div>
+<p>Перелік отримувачів та канали сповіщень погоджуються із замовником
+під час <a
+href="getting-started.html#acceptance-test">підключення</a>.</p>
+<h2 id="portal-service-areas">Можливості порталу</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Напрям</th>
+<th>Що ви можете зробити</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="incident-lifecycle.html">Кероване виявлення загроз і
+реагування (MDR)</a></td>
+<td>Переглядати алерти та інциденти, відповідати на завдання своєї
+команди, ставити запитання в обговореннях і читати висновки аналітиків
+та звіти</td>
+</tr>
+<tr class="even">
+<td><a href="vulnerability-management.html">Керування
+вразливостями</a></td>
+<td>Знаходити вразливості за хостом, перевіряти стан усунення на панелі
+огляду й переглядати звіти сканування</td>
+</tr>
+<tr class="odd">
+<td><a href="support.html#service-requests">Супровід сервісу</a></td>
+<td>Відкривати заявки, відповідати на завдання підтримки, перевіряти
+стан агентів і джерел подій та переглядати файли сервісу</td>
+</tr>
+</tbody>
+</table></div>
+<p>Панель огляду MDR показує відкриті алерти, інциденти, завдання та
+обговорення й динаміку за вибраний період: 24 години, 7 днів, 30 днів
+або 3 місяці. Панель огляду супроводу окремо показує заявки,
+обговорення, стан агентів і розподіл відкритих завдань між SOC та
+замовником.</p>
+<h2 id="portal-workflows">Робота з алертами, інцидентами та
+заявками</h2>
+<ol type="1">
+<li>Відкрийте дашборд MDR та перейдіть до черги алертів або інцидентів,
+щоб переглянути нові записи, критичність, стадію й відповідальну
+команду.</li>
+<li>Відкрийте запис, щоб переглянути деталі, пов’язані події або алерти,
+артефакти, результати аналізу, хронологію та висновок аналітика, якщо
+вони доступні.</li>
+<li>Перегляньте завдання своєї команди. Надайте запитаний контекст або
+інформацію про перебіг виконання; використовуйте обговорення для
+запитань, повідомлень і файлів. Записи аналізу та внутрішні нотатки веде
+SOC.</li>
+<li>Стежте за стадією інциденту та ескалацією за сповіщеннями й записом.
+Дії реагування в системах замовника виконуються за погодженою процедурою
+підтвердження.</li>
+<li>Для технічної проблеми, запиту змін або інформації відкрийте <a
+href="support.html#service-requests">заявку підтримки</a>. Відстежуйте
+заявку й призначені завдання у розділі супроводу.</li>
+<li>Для керування вразливостями відкрийте <a
+href="vulnerability-management.html#vulnerability-workspace">перелік
+знахідок і дашборд</a>, перегляньте уражені хости й рекомендації
+усунення та скористайтеся <a
+href="reporting.html#report-libraries">бібліотекою звітів</a> за
+вибраний період.</li>
+</ol>
+<p>Див. <a href="incident-lifecycle.html#incident-workspace">життєвий
+цикл інциденту</a>, <a href="agents.html#agent-health">стан агентів</a>,
+<a href="integrations.html#log-source-catalog">каталог джерел
+журналів</a> та <a href="sla-measurement.html#incident-clock">часові
+позначки SLA</a>.</p>
+</main></div></body></html>

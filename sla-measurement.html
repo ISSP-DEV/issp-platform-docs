@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Перевірка SLA за часовими позначками · ISSP SOC/MDR</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a href="index.html">ISSP SOC/MDR</a></header><div class="layout">
+<nav aria-label="Розділи документації"><a href="index.html">Документація ISSP SOC/MDR</a><a href="getting-started.html">Підключення і приймання</a><a href="architecture.html">Архітектура та хмара</a><a href="service-scope.html">Комплектація послуги</a><a href="agents.html">Агенти</a><a href="integrations.html">Конектори та інтеграції</a><a href="event-verification.html">Перевірка надходження подій</a><a href="data-retention.html">Дані та строки зберігання</a><a href="incident-lifecycle.html">Від події до закриття інциденту</a><a href="detection-response.html">Виявлення та реагування</a><a href="email-security.html">Загрози електронної пошти</a><a href="vulnerability-management.html">Керування вразливостями</a><a href="support.html">Підключення, підтримка та SLA</a><a href="sla-measurement.html" aria-current="page">Перевірка SLA за часовими позначками</a><a href="reporting.html">Робота зі звітами</a><a href="glossary.html">Словник термінів</a></nav><main><h1 id="перевірка-sla-за-часовими-позначками">Перевірка SLA за часовими
+позначками</h1>
+<p>Для оцінки строків використовуємо часові позначки, які належать до
+одного інциденту або однієї заявки. Порівнюємо їх у спільному часовому
+поясі.</p>
+<h2 id="incident-clock">Алерти та інциденти</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Показник</th>
+<th>Початок</th>
+<th>Кінець</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Час реагування на спрацювання</td>
+<td>Спрацювання правила на платформі</td>
+<td>Початок опрацювання аналітиком</td>
+</tr>
+<tr class="even">
+<td>Час обробки інциденту</td>
+<td>Початок опрацювання аналітиком</td>
+<td>Завершення аналізу й ескалація з рекомендаціями</td>
+</tr>
+</tbody>
+</table>
+<p>Наприклад, правило спрацьовує о 10:00, аналітик починає роботу о
+10:18 і передає рекомендації о 10:47. Фіксуємо 18 хвилин на реагування і
+29 хвилин на обробку. Обидва показники порівнюємо з <a
+href="support.html#analytical-support">порогами для відповідної
+критичності</a>.</p>
+<h2 id="ticket-clock">Технічні заявки</h2>
+<p>Час виконання технічної заявки рахуємо від її отримання до повного
+виконання. Порівнюємо його з <a
+href="support.html#technical-support">порогом для пріоритету заявки</a>.
+Робочі години й доступність розраховуємо за погодженою методикою
+SLA.</p>
+</main></div></body></html>

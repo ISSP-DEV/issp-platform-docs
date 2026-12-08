@@ -6,7 +6,7 @@
 <body><header><a href="index.html">ISSP SOC/MDR</a>
 <div class="language-options" role="group" aria-label="Documentation language"><a class="language-switch" href="../agents.html" hreflang="uk" lang="uk">Українська</a><a class="language-switch" href="agents.html" hreflang="en" lang="en" aria-current="page">English</a></div>
 </header><div class="layout">
-<nav aria-label="Documentation sections"><a href="index.html">ISSP SOC/MDR documentation</a><section><h2>Getting started</h2><a href="customer-portal.html">ISSP Customer Portal</a><a href="getting-started.html">Onboarding and acceptance</a><a href="architecture.html">Architecture and cloud infrastructure</a><a href="service-scope.html">Service scope</a></section><section><h2>Event sources</h2><a href="agents.html" aria-current="page">ISSP endpoint agents</a><a href="integrations.html">Connectors and integrations</a><a href="event-verification.html">Verifying event delivery</a><a href="data-retention.html">Data retention</a></section><section><h2>Day-to-day SOC operations</h2><a href="incident-lifecycle.html">From event to incident closure</a><a href="detection-response.html">Detection and response</a><a href="email-security.html">Suspicious email analysis</a><a href="vulnerability-management.html">Vulnerability management</a></section><section><h2>Service operations</h2><a href="support.html">Onboarding, support and SLAs</a><a href="sla-measurement.html">Measuring SLAs using timestamps</a><a href="reporting.html">Reporting</a><a href="glossary.html">Glossary</a></section></nav><main><h1 id="page-title">ISSP endpoint agents</h1><aside class="page-toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc-level-2"><a href="#agent-components">6.1 Agent components</a></li><li class="toc-level-2"><a href="#deployment-profiles">6.2 Supported operating systems</a></li><li class="toc-level-2"><a href="#endpoint-enrollment">6.3 Deployment, enrollment and
+<nav aria-label="Documentation sections"><a href="index.html">ISSP SOC/MDR documentation</a><section><h2>Product overview</h2><a href="service-scope.html">Service scope</a><a href="architecture.html">Architecture and cloud infrastructure</a></section><section><h2>Getting started</h2><a href="getting-started.html">Onboarding and acceptance</a><a href="event-verification.html">Verifying event delivery</a></section><section><h2>User guide</h2><a href="customer-portal.html">ISSP Customer Portal</a><a href="reporting.html">Reporting</a></section><section><h2>Managed Detection and Response</h2><a href="incident-lifecycle.html">From event to incident closure</a><a href="detection-response.html">Detection and response</a><a href="email-security.html">Suspicious email analysis</a></section><section><h2>Vulnerability management</h2><a href="vulnerability-management.html">Vulnerability management</a></section><section><h2>Endpoint agents</h2><a href="agents.html" aria-current="page">ISSP endpoint agents</a></section><section><h2>Integrations</h2><a href="integrations.html">Connectors and integrations</a></section><section><h2>Security and data</h2><a href="data-retention.html">Data retention</a></section><section><h2>Service and SLA</h2><a href="support.html">Onboarding, support and SLAs</a><a href="sla-measurement.html">Measuring SLAs using timestamps</a></section><section><h2>Reference</h2><a href="glossary.html">Glossary</a></section></nav><main><h1 id="page-title">ISSP endpoint agents</h1><aside class="page-toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc-level-2"><a href="#agent-components">6.1 Agent components</a></li><li class="toc-level-2"><a href="#deployment-profiles">6.2 Supported operating systems</a></li><li class="toc-level-2"><a href="#endpoint-enrollment">6.3 Deployment, enrollment and
 decommissioning</a></li><li class="toc-level-2"><a href="#remote-management">6.4 Centralized management</a></li><li class="toc-level-2"><a href="#telemetry-sources">6.5 Monitoring</a></li><li class="toc-level-3"><a href="#os-security-events">Operating system, application and security
 events</a></li><li class="toc-level-3"><a href="#services-processes">Services and processes</a></li><li class="toc-level-3"><a href="#file-system">File system</a></li><li class="toc-level-3"><a href="#network-activity">Network activity</a></li><li class="toc-level-3"><a href="#telemetry-transfer">Telemetry transfer</a></li><li class="toc-level-2"><a href="#response-actions">6.6 Response: blocking and isolation</a></li><li class="toc-level-2"><a href="#exploit-detection">6.7 Detection of exploits and in-memory
 injection</a></li><li class="toc-level-2"><a href="#usb-control">6.8 USB device identification (USB device
@@ -23,63 +23,38 @@ received from the platform. Correlation, detection and incident handling
 are performed by the cloud platform. Only the agent and its related
 components run locally.</p>
 <h2 id="agent-components">6.1 Agent components</h2>
-<p>See <a href="#os-capabilities">capabilities by OS</a> for
-platform-specific differences.</p>
 <p><span id="endpoint-agents"></span></p>
 <div class="table-scroll"><table>
 <colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
+<col style="width: 50%" />
+<col style="width: 50%" />
 </colgroup>
 <thead>
 <tr class="header">
 <th>Component</th>
-<th>Role</th>
-<th>OS</th>
+<th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>ISSP Agent Watcher</td>
-<td>Control process: host registration, health reports, receipt of
-tasks, delivery and update of modules under a signed manifest, health
-checks, rollback</td>
-<td>Windows, Linux, macOS</td>
+<td>Agent management</td>
+<td>Enrollment, updates, health monitoring and task execution</td>
 </tr>
 <tr class="even">
-<td>osquery (issp-osquery)</td>
-<td>Operating system state sensor. Receives configuration and queries
-from the platform over TLS</td>
-<td>Windows, Linux, macOS</td>
+<td>Telemetry collection</td>
+<td>Operating system, application and security events and state</td>
 </tr>
 <tr class="odd">
-<td>ISSP extension for osquery</td>
-<td>Response tables (processes, services, accounts, files, IP, network
-isolation), AppLocker, memory scanning, configuration assessment,
-self-healing</td>
-<td>Windows, Linux, macOS</td>
+<td>Response</td>
+<td>Supported protection actions and configuration assessment</td>
 </tr>
 <tr class="even">
-<td>Sysmon with ISSP configuration</td>
-<td>Detailed events on processes, network, files, registry and
-injection. The configuration is delivered and updated by the
-platform</td>
-<td>Windows</td>
-</tr>
-<tr class="odd">
-<td>Vector (issp-vector)</td>
-<td>Local transport: reads event logs and osquery results, filters them
-and sends them to the platform over HTTPS</td>
-<td>Windows, Linux, macOS</td>
-</tr>
-<tr class="even">
-<td>Additional sensors by profile</td>
-<td>Linux: Falco, Tetragon, Sysmon for Linux, rsyslog. macOS: Santa</td>
-<td>Linux, macOS</td>
+<td>Data transfer</td>
+<td>Filtering and secure telemetry delivery</td>
 </tr>
 </tbody>
 </table></div>
+<p>Components depend on the OS and agent profile.</p>
 <h2 id="deployment-profiles">6.2 Supported operating systems</h2>
 <div class="table-scroll"><table>
 <colgroup>
@@ -89,59 +64,42 @@ and sends them to the platform over HTTPS</td>
 <thead>
 <tr class="header">
 <th>OS</th>
-<th>Implementation</th>
+<th>Deployment</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Windows</td>
-<td>Windows services, 64-bit build; Windows versions supported by
-Microsoft (workstation and server editions). Deployment with an MSI
-package through Group Policy, SCCM/Intune or msiexec</td>
+<td>Microsoft-supported workstation and server versions; standard
+deployment tools</td>
 </tr>
 <tr class="even">
 <td>Linux</td>
-<td>Static build for amd64 and arm64: Debian, Ubuntu, RHEL, SLES,
-Alpine. systemd service, deb and rpm packages</td>
+<td>Supported Debian, Ubuntu, RHEL, SLES and Alpine distributions;
+distribution-specific packages</td>
 </tr>
 <tr class="odd">
 <td>macOS</td>
-<td>Universal binary (Intel and Apple Silicon), launchd daemon</td>
+<td>Intel and Apple Silicon; platform-specific package</td>
 </tr>
 </tbody>
 </table></div>
+<p>Capabilities depend on the OS and agent profile.</p>
 <h2 id="endpoint-enrollment">6.3 Deployment, enrollment and
 decommissioning</h2>
 <ul>
-<li><p>Deployment. The agent is delivered as an MSI package with the
-<code>ENROLL_KEY</code> parameter (the organization enrollment key) and
-is deployed with standard tools: Group Policy, SCCM/Intune or
-<code>msiexec /i … /qn</code>. After installation the
-issp-agent-watcher, issp-osquery and issp-vector services start; the
-Watcher delivers and verifies the remaining modules according to the
-manifest.</p></li>
-<li><p>Post-installation check.
-<code>issp-agent-watcher.exe --version</code>, <code>--probe</code> and
-<code>--acceptance</code> check the version, the connection to the
-platform and the signatures.</p></li>
-<li><p>Enrollment. The enrollment key identifies the organization
-(tenant) and is used only for the initial connection. In response the
-platform issues a personal host token; only its SHA-256 hash is stored
-on the platform. Each host has its own <code>watcher_id</code>. Every
-report carries the host name, OS and build, architecture, Watcher and
-agent versions, IP addresses and kernel version.</p></li>
-<li><p>Decommissioning. The platform can remove the agent remotely with
-signed tasks (<code>uninstall_agent</code>,
-<code>uninstall_sysmon</code>, <code>uninstall_vector</code>,
-<code>uninstall_watcher</code>,
-<code>decommission_agent</code>).</p></li>
+<li><strong>Deployment.</strong> ISSP supplies installation packages for
+supported operating systems and instructions for authorized
+administrators.</li>
+<li><strong>Enrollment.</strong> The agent is associated with the
+organization and receives an individual host identity.</li>
+<li><strong>Installation check.</strong> Version, platform connectivity
+and component health are checked.</li>
+<li><strong>Decommissioning.</strong> Authorized centralized agent
+removal is supported.</li>
 </ul>
 <h2 id="remote-management">6.4 Centralized management</h2>
-<p>The agent is managed from the SOC platform over two channels: the
-Watcher is responsible for the lifecycle, modules, services and updates;
-osquery is responsible for the collection configuration and response
-commands. The customer administrator does not need to manage the agent
-locally.</p>
+<p>Agents are centrally managed through the SOC platform.</p>
 <div class="table-scroll"><table>
 <colgroup>
 <col style="width: 50%" />
@@ -150,70 +108,36 @@ locally.</p>
 <thead>
 <tr class="header">
 <th>Function</th>
-<th>How it is performed</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Updates</td>
-<td>The Watcher updates itself and reverts to the previous version if
-the new one fails to start. osquery, the extension, Vector, Sysmon and
-its configuration are updated as modules of the signed manifest. Every
-artifact is checked by SHA-256, downgrade is prohibited; for Windows
-controller update and self-healing, Authenticode signature verification
-with revocation checking is described. The scope for other executable
-types requires confirmation.</td>
+<td>Secure component delivery and integrity verification; recovery after
+failed updates</td>
 </tr>
 <tr class="even">
 <td>Health monitoring</td>
-<td>The Watcher reports the state of the watcher, osquery, Sysmon and
-Vector services every 60 seconds by default (the interval is set by the
-platform). A health check runs after every module change. Manifest
-errors, rollbacks and blocked modules are reported as separate
-indicators and raise notifications on the platform</td>
+<td>Agent and component health monitoring and notifications</td>
 </tr>
 <tr class="odd">
 <td>Collection and transfer settings</td>
-<td>The osquery query schedule, the Sysmon configuration, Vector filters
-and parameters and the list of Windows event log channels are changed
-from the platform without reinstalling. osquery receives configuration
-updates every 10 seconds; Vector configuration is validated before it is
-applied</td>
+<td>Centralized telemetry configuration without reinstalling</td>
 </tr>
 <tr class="even">
-<td>Response commands</td>
-<td>Watcher tasks and osquery distributed queries to the response tables
-(<a href="agents.html#response-actions">section 6.6</a>)</td>
+<td>Response</td>
+<td>Supported authorized <a href="#response-actions">actions</a></td>
 </tr>
 </tbody>
 </table></div>
-<p>Without a connection to the platform the agent continues to collect
-telemetry and buffers it until the channel is restored. Connection
-errors are handled with incremental retry intervals (backoff).</p>
-<p>Signed manifest. The set of modules for each host is defined by a
-manifest signed by an isolated signing service of the platform. The
-Watcher accepts the manifest only if the RS256 signature is valid, the
-organization matches the host identity, the manifest version is higher
-than the previous one (anti-rollback), the manifest has not expired, and
-every artifact matches its SHA-256 hash, size, allowed URL prefix and
-allowed directory. Changes are applied through a staging directory with
-atomic replacement, a health check and automatic rollback on
-failure.</p>
-<p>Self-healing. The osquery extension monitors the Watcher. If the
-service is stopped or has not reported for a long time, the extension
-reinstalls the version pinned by the platform after verifying the
-publisher signature, hash, Authenticode signer (ISSP SERVICE LLC) and
-version.</p>
+<p>The agent supports telemetry buffering during temporary connectivity
+interruptions and service recovery mechanisms.</p>
 <h2 id="telemetry-sources">6.5 Monitoring</h2>
-<p>On Windows the agent combines event logs (including Sysmon) and
-osquery tables. On Linux and macOS the main source is osquery,
-complemented by Falco, Tetragon, Sysmon for Linux and Santa according to
-the profile.</p>
+<p>The agent collects system telemetry and security events according to
+the OS and profile.</p>
 <h3 id="os-security-events">Operating system, application and security
 events</h3>
-<p>The agent reads the Security, System, Application, Sysmon, Windows
-Defender, PowerShell, WinRM, WMI, Task Scheduler and Remote Desktop
-Services channels.</p>
 <div class="table-scroll"><table>
 <colgroup>
 <col style="width: 50%" />
@@ -222,298 +146,118 @@ Services channels.</p>
 <thead>
 <tr class="header">
 <th>Source</th>
-<th>What is sent to the platform</th>
+<th>Data</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Sysmon</td>
-<td>Processes, network connections, image loads, drivers, registry,
-named pipes, DNS, injection, file deletion</td>
+<td>OS and security logs</td>
+<td>Authentication, account changes, system and security events</td>
 </tr>
 <tr class="even">
-<td>Security</td>
-<td>Logons, changes of accounts and groups, process and service
-creation, access to network resources, log clearing</td>
+<td>Applications and security tools</td>
+<td>Application events, software installation, detections and protection
+actions</td>
 </tr>
 <tr class="odd">
-<td>Windows Defender</td>
-<td>Detections and protection actions</td>
-</tr>
-<tr class="even">
-<td>System</td>
-<td>Service installation, log clearing</td>
-</tr>
-<tr class="odd">
-<td>Application</td>
-<td>Application errors and events, software installation events (Windows
-Installer)</td>
-</tr>
-<tr class="even">
-<td>PowerShell</td>
-<td>Script blocks with their text</td>
-</tr>
-<tr class="odd">
-<td>osquery</td>
-<td>Results of scheduled queries and state snapshots</td>
+<td>System sensors</td>
+<td>Processes, network, files and system state changes</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="services-processes">Services and processes</h3>
-<p>The agent records process creation and termination with command line,
-hashes and parent process, as well as process image tampering (Sysmon 1,
-5, 25; Security 4688). It monitors installation of services and drivers
-(Security 4697, System 7045), autostart entries and scheduled tasks. The
-state of processes and services is available to platform queries
-(processes, services tables).</p>
+<p>The agent monitors process creation and termination, process context,
+service state, service and driver installation, startup entries and
+scheduled tasks.</p>
 <h3 id="file-system">File system</h3>
-<p>The agent records file creation and deletion, changes of file
-creation time, NTFS alternate data streams and the appearance of
-executable files (Sysmon 2, 11, 15, 23, 26, 29). It also reads the NTFS
-change journal and object and network share access events (Security
-4663, 5140, 5145). For investigation the platform can request file
-properties, hash, signature or content.</p>
+<p>The agent collects file creation, modification, deletion and access
+events. File properties, hashes, signatures and supported content
+retrieval operations are available for investigation.</p>
 <h3 id="network-activity">Network activity</h3>
-<p>The agent records network connections bound to the process, DNS
-queries, open sockets and listening ports (Sysmon 3, 22;
-process_open_sockets, listening_ports), and network authentication
-events (Security 4624, 4625, 4648). Changes of network profiles,
-gateways, DNS, proxy and firewall allowed applications are tracked
-separately.</p>
+<p>The agent collects network connections, DNS queries, network
+authentication, active ports and network configuration changes.</p>
 <h3 id="telemetry-transfer">Telemetry transfer</h3>
-<p>Vector sends events to the platform in batches over HTTPS (TLS 1.2+).
-While the connection is unavailable, events are kept in a bounded disk
-buffer. Delivery is limited by buffer capacity; behavior after
-exhaustion requires confirmation. Vector does not open network ports of
-its own.</p>
+<p>Telemetry is transferred over secure HTTPS channels (TLS 1.2+).
+Temporary connectivity interruptions are handled using local buffering
+within available capacity.</p>
 <h2 id="response-actions">6.6 Response: blocking and isolation</h2>
-<p>See also <a href="#exploit-detection">exploit detection</a> and <a
-href="#firewall-applocker">Windows Firewall and AppLocker</a>.</p>
 <div class="table-scroll"><table>
 <colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
+<col style="width: 50%" />
+<col style="width: 50%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th>Action</th>
-<th>Windows</th>
-<th>Linux</th>
-<th>macOS</th>
+<th>Capability</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Process termination</td>
-<td>Yes</td>
-<td>—</td>
-<td>—</td>
+<td>Process and service control</td>
+<td>Process termination, service blocking and management</td>
 </tr>
 <tr class="even">
-<td>Service control (stop, start, restart, disable)</td>
-<td>Yes</td>
-<td>For services on the allow list</td>
-<td>—</td>
+<td>Application launch control</td>
+<td>Restriction of application execution</td>
 </tr>
 <tr class="odd">
-<td>Blocking application launch</td>
-<td>AppLocker</td>
-<td>—</td>
-<td>Santa</td>
+<td>Network isolation</td>
+<td>Restriction of network activity while retaining centralized
+management</td>
 </tr>
 <tr class="even">
-<td>Workstation network isolation</td>
-<td>Windows Firewall</td>
-<td>nftables</td>
-<td>pf</td>
+<td>Network connection blocking</td>
+<td>Restriction of access to designated network resources</td>
 </tr>
 <tr class="odd">
-<td>IP address blocking</td>
-<td>Windows Firewall rule</td>
-<td>Through isolation</td>
-<td>Through isolation</td>
-</tr>
-<tr class="even">
+<td>Account control</td>
 <td>Account blocking and session termination</td>
-<td>Yes</td>
-<td>Yes</td>
-<td>Yes</td>
 </tr>
-<tr class="odd">
+<tr class="even">
+<td>File threat response</td>
 <td>File or directory deletion</td>
-<td>Yes</td>
-<td>Yes</td>
-<td>Yes</td>
 </tr>
 </tbody>
 </table></div>
-<p>Network isolation. During isolation all traffic of the workstation is
-blocked except the platform management node and the DHCP and ICMP
-service traffic. Before applying the rules the agent checks the TLS
-connection to the management node, so the isolated workstation remains
-under platform control. Isolation has a defined duration, from one
-minute to seven days (24 hours by default), persists across reboots, and
-is lifted by a platform command or when the duration expires.</p>
+<p>Individual actions depend on the OS and agent profile. Isolation is
+centrally managed and supports restoration of normal operation.</p>
 <h2 id="exploit-detection">6.7 Detection of exploits and in-memory
 injection</h2>
-<p>On Windows detection has two independent layers:</p>
-<ul>
-<li><p>Process memory scanning (PE-sieve). The agent detects process
-hollowing, PE images in memory without a file (reflective DLL loading),
-shellcode, PE header modification, inline code patches, import table
-hooking (IAT hooking), suspicious thread stacks and Process
-Doppelgänging. Each finding receives a severity level. The scan is
-started by the platform on schedule or on command and runs in a
-background thread.</p></li>
-<li><p>Sysmon events. The agent records thread creation in other
-processes, access to the memory of other processes (including LSASS),
-process tampering (hollowing, herpaderping), loading of unsigned
-modules, named pipes of post-exploitation tools and permanent WMI
-subscriptions (Sysmon 8, 10, 25 and others).</p></li>
-</ul>
-<p>The platform decides on an incident by correlating these events with
-the scan results and with exploitation detection rules. On Linux the
-same role is performed by Falco and Tetragon according to the profile;
-equivalence to Windows detection coverage requires verification.</p>
+<p>The agent supports exploit and in-memory injection detection on
+Windows through system event analysis and process memory scanning. Linux
+threat detection mechanisms depend on the agent profile. The platform
+correlates findings with other security events.</p>
 <h2 id="usb-control">6.8 USB device identification (USB device
 control)</h2>
 <p><span id="endpoint-scope"></span></p>
-<p>Related controls: <a href="#usb-control">USB identification</a>, <a
-href="#app-control">application launch control</a>, <a
-href="#firewall-applocker">Windows Firewall and AppLocker</a>, <a
-href="#vulnerability-inventory">vulnerability inventory</a>, <a
-href="#configuration-control">security configuration control</a>.</p>
-<div class="table-scroll"><table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>OS</th>
-<th>What the agent identifies</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Windows</td>
-<td>A USB storage device at the moment of connection: vendor, model,
-serial number, name. Connection history, currently connected devices and
-USB-class drivers</td>
-</tr>
-<tr class="even">
-<td>Linux, macOS</td>
-<td>Connected USB storage and peripherals (vendor, model, serial number,
-class), connection and disconnection events</td>
-</tr>
-</tbody>
-</table></div>
-<p>The data is sent to the platform for further control: detection rules
-can raise alerts on connection of unknown or prohibited devices,
-provided the required fields are mapped and the rule is enabled, and the
-device inventory is available in investigations. Use of devices is
-restricted by operating system policies and by response commands on the
-decision of the platform.</p>
+<p>The agent identifies connected USB devices, including storage and
+peripherals, collects available identification data and sends it to the
+platform for monitoring and subsequent usage control. Usage restrictions
+are implemented through supported OS policies.</p>
 <h2 id="app-control">6.9 Application identification and launch control
 (App Control)</h2>
-<div class="table-scroll"><table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>OS</th>
-<th>Identification</th>
-<th>Launch control</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Windows</td>
-<td>Path, command line, SHA-256, MD5 and imphash hashes, parent process,
-loaded modules, installed programs with version and publisher,
-Authenticode signature</td>
-<td>AppLocker policies by path, hash and publisher</td>
-</tr>
-<tr class="even">
-<td>macOS</td>
-<td>Applications, signatures, hashes, signing certificates</td>
-<td>Santa: allow and block by hash, Team ID, Signing ID,
-certificate</td>
-</tr>
-<tr class="odd">
-<td>Linux</td>
-<td>deb and rpm packages, processes, hashes, sensor events by
-profile</td>
-<td>Workstation isolation, not native application launch control</td>
-</tr>
-</tbody>
-</table></div>
+<p>The agent identifies software components using available properties,
+including path, version, publisher, hash and digital signature.
+Application launch control uses supported OS mechanisms, including
+Windows AppLocker. Available actions depend on the agent profile.</p>
 <h2 id="firewall-applocker">6.10 Interaction with Windows Firewall and
 Windows AppLocker</h2>
-<p>Windows Firewall. The agent adds and removes IP blocking rules,
-manages the firewall policy during isolation and reads existing rules
-(windows_firewall_rules). Changes to the list of applications allowed by
-the firewall are sent to the platform. After isolation ends, the
-previous state of the profiles is restored.</p>
-<p>Windows AppLocker. The platform sends a command to merge, replace or
-read the policy. The agent checks the Application Identity service
-(AppIDSvc) and starts it if necessary, downloads the policy from the
-platform update channel with hash and signature verification and applies
-it. The current local policy can be read from the platform.</p>
+<p>The agent integrates with Windows Firewall for IP blocking and
+network isolation, and Windows AppLocker for application execution
+policy management. Policies and actions are managed through the SOC
+platform.</p>
 <h2 id="vulnerability-inventory">6.11 Vulnerability identification
 (Vulnerability Monitoring)</h2>
-<p>The agent sends the workstation inventory to the platform; the
-platform matches it against the vulnerability database, assesses
-severity and produces remediation recommendations. New vulnerabilities
-are detected without updating the agent: the vulnerability database is
-updated on the platform.</p>
-<div class="table-scroll"><table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>OS</th>
-<th>What the agent sends</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Windows</td>
-<td>OS version and build, installed KB updates and Windows Update
-history, programs with versions and publishers, Chocolatey and Python
-packages, Chrome extensions, OS components, drivers, certificates,
-autostart</td>
-</tr>
-<tr class="even">
-<td>Linux</td>
-<td>OS and kernel version, deb or rpm packages, Python packages</td>
-</tr>
-<tr class="odd">
-<td>macOS</td>
-<td>OS version, applications, packages and Python packages</td>
-</tr>
-</tbody>
-</table></div>
-<p>Real-time detection. Changes of the software state are detected as
-events: installation, update and removal of programs (Windows Installer
-events), installation of updates (Windows Update events), and
-installation of services and drivers are sent at the moment they happen.
-The product description specifies immediate re-evaluation of the host on
-the platform against the vulnerability database after each such event,
-so a newly installed vulnerable component appears without waiting for
-the next scheduled inventory. This mechanism and the actual latency
-require end-to-end verification. In addition, the full inventory of the
-OS and software is collected on a schedule set by the platform (hourly
-by default) and on each change of the vulnerability database. The state
-of Windows protection tools (Security Center, Defender) is also sent to
-the platform.</p>
+<p>The agent collects an inventory of the OS, installed applications,
+packages and updates. The SOC platform matches the data against its
+vulnerability database, assesses severity and provides remediation
+recommendations. Inventory is refreshed on the platform schedule;
+software changes are also collected as events in supported profiles,
+including Windows software installation, update and removal events as
+they occur.</p>
+<p>Detection of newly identified vulnerabilities uses the platform’s
+updated database without requiring agent reinstallation.</p>
 <h2 id="configuration-control">6.12 Security configuration control</h2>
 <div class="table-scroll"><table>
 <colgroup>
@@ -557,7 +301,7 @@ score</td>
 <td>Critical changes in real time</td>
 <td>Changes of UAC, remote administrator restrictions, proxy, Security
 Center notifications, firewall allowed applications, Office macro
-security (Sysmon registry monitoring)</td>
+security</td>
 </tr>
 </tbody>
 </table></div>
@@ -569,140 +313,71 @@ the configuration control rules.</p>
 <h2 id="channel-security">6.13 Data protection and command
 integrity</h2>
 <ul>
-<li><p>Channels. The agent uses TLS 1.2 or later. The platform server is
-verified against the ISSP certificate authority embedded in the agent.
-Platform responses are signed (RS256) and bound to a specific request
-(body hash, <code>watcher_id</code> and a one-time nonce), which
-protects against substitution and replay. Where required, the channels
-pass through the customer VPN.</p></li>
-<li><p>Only trusted modules. The agent executes only modules listed in a
-manifest signed by an isolated platform service. For each module the
-SHA-256 hash, the download source and the installation directory are
-checked. Downgrade is prohibited. Windows controller update and
-self-healing include Authenticode signature verification with
-certificate revocation checking; the scope for other executables
-requires confirmation.</p></li>
-<li><p>Commands are limited by the agent code. Response tables implement
-a fixed set of actions. Module types and task types are closed lists;
-command fields are checked against allow lists, shell control characters
-are rejected, and the agent does not execute arbitrary shell commands.
-Dangerous tasks require explicit confirmation in the task body.</p></li>
-<li><p>Local state. Program and data directories are writable only by
-the system and administrators. Local configuration is stored encrypted
-(AES-256-GCM).</p></li>
+<li><strong>Secure channels:</strong> TLS 1.2 or later, platform
+authentication and VPN where required.</li>
+<li><strong>Component integrity:</strong> signed update manifests,
+verification of their authenticity and cryptographic checksums of
+components; signature verification according to component type.</li>
+<li><strong>Command integrity:</strong> authenticated commands,
+protection against substitution and replay; a restricted set of actions
+defined by agent code.</li>
+<li><strong>Local data:</strong> configuration access control and
+encryption.</li>
 </ul>
 <h2 id="compatibility">6.14 Compatibility with other software and system
 load</h2>
-<ul>
-<li><p>The agent does not install kernel drivers of its own. The only
-driver is the Sysmon driver from Microsoft Sysinternals.</p></li>
-<li><p>Separate directories and service names do not conflict with
-osquery, Vector or other components already present at the
-customer.</p></li>
-<li><p>The agent does not change antivirus settings and only collects
-their events; it is designed to work alongside antivirus and EDR
-products. ISSP provides the paths and process names of the agent for
-antivirus exclusions where the customer policy requires them.</p></li>
-<li><p>Resources are bounded: the event queue, log sizes (osquery: 25 MB
-× 4 files) and the disk buffer have fixed limits.</p></li>
-<li><p>Memory scanning and configuration assessment run on schedule or
-on command, one at a time, in the background. Events are filtered on the
-workstation before transfer.</p></li>
-<li><p>In the idle state the CPU usage of the agent is close to zero;
-sustained impact on end users must be verified under representative
-workloads and scans in the deployed environment.</p></li>
-</ul>
+<p>The agent is designed to operate alongside antivirus and other
+security tools. Telemetry collection, filtering and background scans are
+designed to limit the impact on workloads. Compatibility depends on the
+environment configuration and agent profile.</p>
 <h2 id="os-capabilities">6.15 Capabilities by operating system</h2>
 <div class="table-scroll"><table>
 <colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
+<col style="width: 50%" />
+<col style="width: 50%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th>Capability</th>
-<th>Windows</th>
-<th>Linux</th>
-<th>macOS</th>
+<th>Functional category</th>
+<th>Capabilities</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Centralized management and updates</td>
-<td>Yes</td>
-<td>Yes</td>
-<td>Yes</td>
+<td>Supported platforms</td>
+<td>Windows, Linux, macOS</td>
 </tr>
 <tr class="even">
-<td>OS and security events</td>
-<td>Windows event logs, Sysmon</td>
-<td>osquery, sensors by profile</td>
-<td>osquery, Santa</td>
+<td>Centralized management</td>
+<td>Updates, configuration, health monitoring</td>
 </tr>
 <tr class="odd">
-<td>Processes and services</td>
-<td>Yes</td>
-<td>Yes</td>
-<td>Yes</td>
+<td>System telemetry</td>
+<td>OS and security events, processes, services, files, network</td>
 </tr>
 <tr class="even">
-<td>File system</td>
-<td>Sysmon, NTFS journal, Security</td>
-<td>osquery</td>
-<td>osquery</td>
+<td>Threat detection</td>
+<td>Event analysis and supported detection mechanisms</td>
 </tr>
 <tr class="odd">
-<td>Network</td>
-<td>Sysmon, osquery</td>
-<td>osquery</td>
-<td>osquery</td>
+<td>Response</td>
+<td>Blocking, isolation and other supported actions</td>
 </tr>
 <tr class="even">
-<td>Application blocking</td>
-<td>AppLocker</td>
-<td>—</td>
-<td>Santa</td>
+<td>Device control</td>
+<td>USB device identification</td>
 </tr>
 <tr class="odd">
-<td>Service control</td>
-<td>Yes</td>
-<td>From the allow list</td>
-<td>—</td>
-</tr>
-<tr class="even">
-<td>Network isolation</td>
-<td>Yes</td>
-<td>Yes</td>
-<td>Yes</td>
-</tr>
-<tr class="odd">
-<td>In-memory injection detection</td>
-<td>Yes</td>
-<td>By profile (Falco, Tetragon)</td>
-<td>—</td>
-</tr>
-<tr class="even">
-<td>USB identification</td>
-<td>Yes</td>
-<td>Yes</td>
-<td>Yes</td>
-</tr>
-<tr class="odd">
-<td>Inventory for vulnerabilities</td>
-<td>Yes</td>
-<td>Yes</td>
-<td>Yes</td>
+<td>Vulnerabilities</td>
+<td>Inventory and vulnerability detection</td>
 </tr>
 <tr class="even">
 <td>Configuration control</td>
-<td>CIS-CAT, GPO, registry, BitLocker etc.</td>
-<td>osquery</td>
-<td>osquery</td>
+<td>Security configuration assessment</td>
 </tr>
 </tbody>
 </table></div>
+<p>Individual capabilities depend on the OS and agent profile.</p>
 <h3 id="agent-health">Agent health in the portal</h3>
 <p>In the service support area, you can see the agents enrolled in your
 organization. Each entry shows the host name, private and public IP
@@ -714,11 +389,7 @@ attention.</p>
 platform. The SOC can review the inventory by organization, export it
 and send commands supported by the agent’s profile.</p>
 <h2 id="deployment-validation">Deployment validation</h2>
-<p>Before deployment, check the specific OS build and installed security
-tools. Acceptance testing must check compatibility with the installed
-antivirus and other applications and resource usage during normal
-operation and scans. USB identification does not imply native USB
-blocking. CIS configuration assessments require an installed and
-licensed CIS-CAT Pro. Coverage and end-to-end verification are
-profile-dependent.</p>
+<p>Deployment checks cover connectivity, telemetry delivery, agent
+health and compatibility with the customer environment. The checks
+follow the agent profile.</p>
 </main></div></body></html>

@@ -6,7 +6,7 @@
 <body><header><a href="index.html">ISSP SOC/MDR</a>
 <div class="language-options" role="group" aria-label="Documentation language"><a class="language-switch" href="../support.html" hreflang="uk" lang="uk">Українська</a><a class="language-switch" href="support.html" hreflang="en" lang="en" aria-current="page">English</a></div>
 </header><div class="layout">
-<nav aria-label="Documentation sections"><a href="index.html">ISSP SOC/MDR documentation</a><section><h2>Getting started</h2><a href="customer-portal.html">ISSP Customer Portal</a><a href="getting-started.html">Onboarding and acceptance</a><a href="architecture.html">Architecture and cloud infrastructure</a><a href="service-scope.html">Service scope</a></section><section><h2>Event sources</h2><a href="agents.html">ISSP endpoint agents</a><a href="integrations.html">Connectors and integrations</a><a href="event-verification.html">Verifying event delivery</a><a href="data-retention.html">Data retention</a></section><section><h2>Day-to-day SOC operations</h2><a href="incident-lifecycle.html">From event to incident closure</a><a href="detection-response.html">Detection and response</a><a href="email-security.html">Suspicious email analysis</a><a href="vulnerability-management.html">Vulnerability management</a></section><section><h2>Service operations</h2><a href="support.html" aria-current="page">Onboarding, support and SLAs</a><a href="sla-measurement.html">Measuring SLAs using timestamps</a><a href="reporting.html">Reporting</a><a href="glossary.html">Glossary</a></section></nav><main><h1 id="page-title">Onboarding, support and SLAs</h1><aside class="page-toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc-level-2"><a href="#technical-support">14.1 Technical support</a></li><li class="toc-level-2"><a href="#technical-records">14.2 Registration and tracking of technical
+<nav aria-label="Documentation sections"><a href="index.html">ISSP SOC/MDR documentation</a><section><h2>Product overview</h2><a href="service-scope.html">Service scope</a><a href="architecture.html">Architecture and cloud infrastructure</a></section><section><h2>Getting started</h2><a href="getting-started.html">Onboarding and acceptance</a><a href="event-verification.html">Verifying event delivery</a></section><section><h2>User guide</h2><a href="customer-portal.html">ISSP Customer Portal</a><a href="reporting.html">Reporting</a></section><section><h2>Managed Detection and Response</h2><a href="incident-lifecycle.html">From event to incident closure</a><a href="detection-response.html">Detection and response</a><a href="email-security.html">Suspicious email analysis</a></section><section><h2>Vulnerability management</h2><a href="vulnerability-management.html">Vulnerability management</a></section><section><h2>Endpoint agents</h2><a href="agents.html">ISSP endpoint agents</a></section><section><h2>Integrations</h2><a href="integrations.html">Connectors and integrations</a></section><section><h2>Security and data</h2><a href="data-retention.html">Data retention</a></section><section><h2>Service and SLA</h2><a href="support.html" aria-current="page">Onboarding, support and SLAs</a><a href="sla-measurement.html">Measuring SLAs using timestamps</a></section><section><h2>Reference</h2><a href="glossary.html">Glossary</a></section></nav><main><h1 id="page-title">Onboarding, support and SLAs</h1><aside class="page-toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc-level-2"><a href="#technical-support">14.1 Technical support</a></li><li class="toc-level-2"><a href="#technical-records">14.2 Registration and tracking of technical
 requests</a></li><li class="toc-level-2"><a href="#analytical-support">14.3 Analytical support</a></li><li class="toc-level-2"><a href="#analytical-records">14.4 Tracking of incidents and control
 requests</a></li><li class="toc-level-2"><a href="#onboarding">14.5 Onboarding and quality control</a></li><li class="toc-level-2"><a href="#quality-and-data-transfer">14.6 Availability and data
 transfer</a></li><li class="toc-level-2"><a href="#support-eligibility">14.7 Support language, personnel and vendor
@@ -14,15 +14,15 @@ status</a></li><li class="toc-level-3"><a href="#service-requests">Support cases
 <h2 id="technical-support">14.1 Technical support</h2>
 <p>Throughout the agreed service term the vendor supports the SaaS
 platform and the cloud infrastructure, helps with connection and updates
-of integrations and supports the agents on the customer Windows
-workstations. Technical support includes:</p>
+of integrations and supports the agents on the customer endpoints
+running Windows, Linux and macOS. Technical support includes:</p>
 <ul>
 <li><p>consultations and work to connect, support and update all
 integration components to cloud services, network devices,
 infrastructure systems and security systems of the customer;</p></li>
 <li><p>consultations on activation and installation of monitoring agents
-on the agreed Windows workstations, support of the agents and their
-updates;</p></li>
+on the agreed endpoints running Windows, Linux and macOS, support of the
+agents and their updates;</p></li>
 <li><p>technical maintenance of the SaaS platform, updates of platform
 components and support of the technical processes of the software and
 the cloud infrastructure.</p></li>
@@ -125,7 +125,8 @@ and handling of every alert and incident, and on every technical and
 analytical support request.</p>
 <h2 id="quality-and-data-transfer">14.6 Availability and data
 transfer</h2>
-<p>The platform records availability and SLA timestamps. These data are
+<p>The cloud SOC platform operates on a 24×7 availability schedule. The
+platform records availability and SLA timestamps. These data are
 included in the monthly reports. Liability for SLA compliance and the
 refund procedure are defined by the contract. The description of the
 procedure, technical conditions and time limits for transferring data on
@@ -140,14 +141,11 @@ Ukrainian.</p></li>
 <li><p>The support personnel are located in Ukraine and/or in countries
 that are not on the sanctions lists of Ukraine, the EU or the
 USA.</p></li>
-<li><p>ISSP identifies its membership as Security Vendor Member of the
-CIS SecureSuite® programme of the Center for Internet Security (listed
-at https://www.cisecurity.org/partner/issp). The platform uses CIS
-Benchmarks and, where installed and licensed, CIS-CAT Pro Assessor for
-security configuration control (<a
-href="agents.html#configuration-control">section 6.12</a>). The exact
-membership category and its equivalence to a contractual requirement
-require documentary confirmation.</p></li>
+<li><p>ISSP is listed in the Center for Internet Security partner
+directory (listed at https://www.cisecurity.org/partner/issp). The
+platform uses CIS Benchmarks and, where installed and licensed, CIS-CAT
+Pro Assessor for security configuration control (<a
+href="agents.html#configuration-control">section 6.12</a>).</p></li>
 <li><p>The information security management system of ISSP is certified
 to ISO/IEC 27001:2022.</p></li>
 </ul>

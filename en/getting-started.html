@@ -6,7 +6,7 @@
 <body><header><a href="index.html">ISSP SOC/MDR</a>
 <div class="language-options" role="group" aria-label="Documentation language"><a class="language-switch" href="../getting-started.html" hreflang="uk" lang="uk">Українська</a><a class="language-switch" href="getting-started.html" hreflang="en" lang="en" aria-current="page">English</a></div>
 </header><div class="layout">
-<nav aria-label="Documentation sections"><a href="index.html">ISSP SOC/MDR documentation</a><section><h2>Getting started</h2><a href="customer-portal.html">ISSP Customer Portal</a><a href="getting-started.html" aria-current="page">Onboarding and acceptance</a><a href="architecture.html">Architecture and cloud infrastructure</a><a href="service-scope.html">Service scope</a></section><section><h2>Event sources</h2><a href="agents.html">ISSP endpoint agents</a><a href="integrations.html">Connectors and integrations</a><a href="event-verification.html">Verifying event delivery</a><a href="data-retention.html">Data retention</a></section><section><h2>Day-to-day SOC operations</h2><a href="incident-lifecycle.html">From event to incident closure</a><a href="detection-response.html">Detection and response</a><a href="email-security.html">Suspicious email analysis</a><a href="vulnerability-management.html">Vulnerability management</a></section><section><h2>Service operations</h2><a href="support.html">Onboarding, support and SLAs</a><a href="sla-measurement.html">Measuring SLAs using timestamps</a><a href="reporting.html">Reporting</a><a href="glossary.html">Glossary</a></section></nav><main><h1 id="page-title">Onboarding and acceptance</h1><aside class="page-toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc-level-2"><a href="#prepare">2.1 Access to the platform</a></li><li class="toc-level-2"><a href="#acceptance-test">2.2 Full onboarding and control event</a></li><li class="toc-level-2"><a href="#connection-protocol">2.3 Connection Protocol and start of the
+<nav aria-label="Documentation sections"><a href="index.html">ISSP SOC/MDR documentation</a><section><h2>Product overview</h2><a href="service-scope.html">Service scope</a><a href="architecture.html">Architecture and cloud infrastructure</a></section><section><h2>Getting started</h2><a href="getting-started.html" aria-current="page">Onboarding and acceptance</a><a href="event-verification.html">Verifying event delivery</a></section><section><h2>User guide</h2><a href="customer-portal.html">ISSP Customer Portal</a><a href="reporting.html">Reporting</a></section><section><h2>Managed Detection and Response</h2><a href="incident-lifecycle.html">From event to incident closure</a><a href="detection-response.html">Detection and response</a><a href="email-security.html">Suspicious email analysis</a></section><section><h2>Vulnerability management</h2><a href="vulnerability-management.html">Vulnerability management</a></section><section><h2>Endpoint agents</h2><a href="agents.html">ISSP endpoint agents</a></section><section><h2>Integrations</h2><a href="integrations.html">Connectors and integrations</a></section><section><h2>Security and data</h2><a href="data-retention.html">Data retention</a></section><section><h2>Service and SLA</h2><a href="support.html">Onboarding, support and SLAs</a><a href="sla-measurement.html">Measuring SLAs using timestamps</a></section><section><h2>Reference</h2><a href="glossary.html">Glossary</a></section></nav><main><h1 id="page-title">Onboarding and acceptance</h1><aside class="page-toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc-level-2"><a href="#prepare">2.1 Access to the platform</a></li><li class="toc-level-2"><a href="#acceptance-test">2.2 Full onboarding and control event</a></li><li class="toc-level-2"><a href="#connection-protocol">2.3 Connection Protocol and start of the
 service term</a></li><li class="toc-level-2"><a href="#onboarding-portal">Working in the portal during onboarding</a></li></ul></aside>
 <h2 id="prepare">2.1 Access to the platform</h2>
 <p>Within three business days of contract signature ISSP provides the
@@ -15,9 +15,9 @@ customer with:</p>
 <li><p>credentials for the users of the web portal and the mobile app,
 with mandatory two-factor authentication set up at first
 sign-in;</p></li>
-<li><p>installation packages of the ISSP Agent (MSI for Windows) with
-the organization enrollment key, and of the collection modules
-(connectors) required by the customer architecture;</p></li>
+<li><p>installation packages of the ISSP Agent (for Windows, Linux and
+macOS), and of the collection modules (connectors) required by the
+customer architecture;</p></li>
 <li><p>installation instructions for agents and connectors, and the
 parameters of secure channels (addresses, ports, certificates).</p></li>
 </ul>
@@ -50,8 +50,9 @@ the platform; telemetry received from every agent</td>
 </tr>
 <tr class="even">
 <td>Integrations</td>
-<td>Microsoft 365, Azure Entra ID, Fortinet FortiGate and Fortinet
-FortiSIEM connected; events from each source received and parsed</td>
+<td>Agreed sources connected, such as Microsoft 365, Azure Entra ID,
+Fortinet FortiGate, Fortinet FortiSIEM and other supported integrations;
+events from each source received and parsed</td>
 <td>ISSP, with customer administrators granting access</td>
 </tr>
 <tr class="odd">
